@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISE — My profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1E3A8A">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="profile" data-layout="app" data-title="My profile">
+<div id="content">
+
+  <section class="card" data-reveal style="flex-direction:row;flex-wrap:wrap;align-items:center;gap:24px;padding:28px">
+    <div class="ph round" style="width:110px"><span>Photo</span></div>
+    <div class="stack" style="gap:8px;flex:1;min-width:220px">
+      <h2 id="pName">Demo learner</h2>
+      <div class="row"><span class="chip dark" id="pLevel">Level B1</span><span class="chip">Joined: Month 2026</span><span class="chip">Country</span></div>
+      <p class="muted small">This is the description of this title.</p>
+    </div>
+    <div class="row"><a class="btn ghost" href="settings.html">Edit profile</a><a class="btn" href="meet.html">Start a call</a></div>
+  </section>
+
+  <div class="grid g4" data-stagger>
+    <div class="card stat"><b data-count="12">0</b><span>Calls (demo)</span></div>
+    <div class="card stat"><b data-count="96">0</b><span>Minutes spoken (demo)</span></div>
+    <div class="card stat"><b data-count="7">0</b><span>Practice runs (demo)</span></div>
+    <div class="card stat"><b data-count="4">0</b><span>Average rating (demo)</span></div>
+  </div>
+
+  <div class="tabs" data-tabs data-reveal>
+    <button data-tab="tabRec" aria-selected="true">My recordings</button>
+    <button data-tab="tabProgress" aria-selected="false">Progress</button>
+    <button data-tab="tabWords" aria-selected="false">Saved words</button>
+    <button data-tab="tabCalls" aria-selected="false">Call history</button>
+  </div>
+
+  <section id="tabRec" class="grid g3" data-stagger>
+    <div class="card"><div class="ph" style="min-height:150px"><span>Recording thumbnail</span></div><h3>Recording title</h3><p class="muted small">Date · 0:58 · 1-minute practice</p><button class="btn ghost sm" data-play aria-pressed="false" style="align-self:flex-start">Play</button></div>
+    <div class="card"><div class="ph" style="min-height:150px"><span>Recording thumbnail</span></div><h3>Recording title</h3><p class="muted small">Date · 14:02 · Live call</p><button class="btn ghost sm" data-play aria-pressed="false" style="align-self:flex-start">Play</button></div>
+    <div class="card"><div class="ph" style="min-height:150px"><span>Recording thumbnail</span></div><h3>Recording title</h3><p class="muted small">Date · 1:04 · 1-minute practice</p><button class="btn ghost sm" data-play aria-pressed="false" style="align-self:flex-start">Play</button></div>
+  </section>
+
+  <section id="tabProgress" class="grid g2" hidden>
+    <div class="card"><h3>English level</h3><p class="muted small">This is the description of this title.</p><div class="row" style="justify-content:space-between"><span>B1</span><span class="muted small">64% to B2</span></div><div class="fill-bar" data-fill="64"><i></i></div></div>
+    <div class="card"><h3>Speaking speed this week</h3><div class="ph" style="min-height:180px"><span>Chart placeholder</span></div></div>
+  </section>
+
+  <section id="tabWords" class="card" hidden>
+    <h3>Saved words</h3>
+    <div class="row" id="savedWords"></div>
+    <a class="btn ghost sm" href="library.html" style="align-self:flex-start">Open the library</a>
+  </section>
+
+  <section id="tabCalls" class="table-box" hidden>
+    <table>
+      <thead><tr><th>Date</th><th>Length</th><th>Their level</th><th>Your rating</th><th>Recording</th></tr></thead>
+      <tbody>
+        <tr><td>Today</td><td>14 min</td><td>B2</td><td>★★★★★</td><td><a href="#" data-toast="Opens the recording (demo).">Watch</a></td></tr>
+        <tr><td>Yesterday</td><td>6 min</td><td>B1</td><td>★★★★</td><td><a href="#" data-toast="Opens the recording (demo).">Watch</a></td></tr>
+        <tr><td>Monday</td><td>22 min</td><td>C1</td><td>★★★★★</td><td><a href="#" data-toast="Opens the recording (demo).">Watch</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+<script src="app.js"></script>
+<script src="review.js"></script>
+</body>
+</html>

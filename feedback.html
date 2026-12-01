@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISE — Speaking feedback</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1E3A8A">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="feedback" data-layout="app" data-title="Speaking feedback">
+<div id="content">
+
+  <div class="page-title">
+    <span class="eyebrow" data-reveal>Latest attempt · demo</span>
+    <h2 data-rise>You sped up in the middle</h2>
+    <p class="muted" data-reveal>This is the description of this title.</p>
+  </div>
+
+  <!-- real result from the 1-minute practice (shown when you have done one) -->
+  <section class="card" id="lastRun" hidden style="border:2px solid var(--blue);gap:14px">
+    <div class="row" style="justify-content:space-between"><h3>Your last 1-minute practice</h3><span class="chip dark" id="lastWhen"></span></div>
+    <div class="table-box"><table class="res-table"><thead><tr><th>Part</th><th>Pause</th><th>Speed</th><th>Result</th></tr></thead><tbody id="lastRows"></tbody></table></div>
+    <p class="muted small" id="lastTotal"></p>
+  </section>
+
+  <!-- the 3-second replay -->
+  <section class="card" data-reveal="scale">
+    <div class="row" style="justify-content:space-between"><h3>Your voice</h3><span class="chip bad">Fault at 0:04</span></div>
+    <div class="wave" id="wave" aria-label="Sound wave of your attempt (demo)"></div>
+    <div class="row"><button class="btn" id="replay">▶ Replay the 3 seconds</button><button class="btn ghost" data-toast="Plays the whole attempt (demo).">Play all</button></div>
+  </section>
+
+  <!-- four gates -->
+  <div class="grid g4" data-stagger>
+    <div class="card"><div class="row" style="justify-content:space-between"><h3>Presence</h3><span class="chip ok">✓ Pass</span></div><b style="font-size:1.6rem">2.3 s</b><p class="muted small">This is the description of this title.</p></div>
+    <div class="card" style="border:2px solid var(--bad)"><div class="row" style="justify-content:space-between"><h3>Pace</h3><span class="chip bad">✕ Fault</span></div><b style="font-size:1.6rem">168 wpm</b><p class="muted small">This is the description of this title.</p></div>
+    <div class="card"><div class="row" style="justify-content:space-between"><h3>Words</h3><span class="chip ok">✓ Pass</span></div><b style="font-size:1.6rem">34 / 34</b><p class="muted small">This is the description of this title.</p></div>
+    <div class="card"><div class="row" style="justify-content:space-between"><h3>Meaning</h3><span class="chip warn">! Tip</span></div><b style="font-size:1.6rem">1 soft word</b><p class="muted small">This is the description of this title.</p></div>
+  </div>
+
+  <div class="grid g2">
+    <section class="card" data-reveal>
+      <h3>What you said</h3>
+      <p style="font-size:1.1rem;line-height:1.9">This is a demo transcript. Words with a problem are marked like <u style="text-decoration-color:var(--bad);text-decoration-thickness:2px">this word</u> and <u style="text-decoration-color:var(--bad);text-decoration-thickness:2px">just</u>. <span class="chip">0.6 s pause</span> The rest of the demo transcript goes here.</p>
+    </section>
+    <section class="card" data-reveal style="--d:.15s">
+      <h3>Your tips</h3>
+      <ol class="stack" style="gap:10px;padding-left:20px;margin:0">
+        <li>Tip title one. <span class="muted">This is the description of this title.</span></li>
+        <li>Tip title two. <span class="muted">This is the description of this title.</span></li>
+        <li>Tip title three. <span class="muted">This is the description of this title.</span></li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="row" data-reveal>
+    <a class="btn lg" href="practice.html">Try again</a>
+    <a class="btn ghost lg" href="library.html">Practice hard words</a>
+    <button class="btn quiet" data-toast="Saved to your profile (demo).">Save to profile</button>
+  </div>
+
+</div>
+<script src="app.js"></script>
+<script src="review.js"></script>
+</body>
+</html>

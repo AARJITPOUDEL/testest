@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISE — Admin (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1E3A8A">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="admin" data-layout="app" data-title="Admin (demo)">
+<div id="content">
+
+  <div class="page-title">
+    <span class="eyebrow" data-reveal>For the safety team only</span>
+    <h2 data-rise>Admin and moderation</h2>
+    <p class="muted" data-reveal>This is the description of this title.</p>
+  </div>
+
+  <div class="grid g4" data-stagger>
+    <div class="card stat"><b data-count="38">0</b><span>Online now (demo)</span></div>
+    <div class="card stat"><b data-count="214">0</b><span>Calls today (demo)</span></div>
+    <div class="card stat"><b data-count="3">0</b><span>Open reports (demo)</span></div>
+    <div class="card stat"><b>4.6 ★</b><span>Average rating (demo)</span></div>
+  </div>
+
+  <div class="tabs" data-tabs data-reveal>
+    <button data-tab="aReports" aria-selected="true">Reports</button>
+    <button data-tab="aRec" aria-selected="false">Call recordings</button>
+    <button data-tab="aRatings" aria-selected="false">Ratings</button>
+    <button data-tab="aBans" aria-selected="false">Bans</button>
+  </div>
+
+  <section id="aReports" class="stack" data-reveal>
+    <input class="input" id="admSearch" type="search" placeholder="Search reports" aria-label="Search reports" style="max-width:340px">
+    <div class="table-box"><table id="repTable">
+      <thead><tr><th>Reference</th><th>Reason</th><th>When</th><th>Reported user</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>ISE-R-2210</td><td>Bullying</td><td>Today, 11:02</td><td>#8f21</td><td><span class="chip bad">Open</span></td><td class="row" style="flex-wrap:nowrap"><button class="btn ghost sm" data-open="recModal">Watch call</button><button class="btn sm" data-resolve>Resolve</button></td></tr>
+        <tr><td>ISE-R-2209</td><td>Spam</td><td>Today, 09:40</td><td>#2c07</td><td><span class="chip bad">Open</span></td><td class="row" style="flex-wrap:nowrap"><button class="btn ghost sm" data-open="recModal">Watch call</button><button class="btn sm" data-resolve>Resolve</button></td></tr>
+        <tr><td>ISE-R-2201</td><td>Looks under 18</td><td>Yesterday</td><td>#77ab</td><td><span class="chip bad">Open</span></td><td class="row" style="flex-wrap:nowrap"><button class="btn ghost sm" data-open="recModal">Watch call</button><button class="btn sm" data-resolve>Resolve</button></td></tr>
+        <tr><td>ISE-R-1042</td><td>Other</td><td>Monday</td><td>#1d3e</td><td><span class="chip ok">Resolved</span></td><td class="row" style="flex-wrap:nowrap"><button class="btn ghost sm" data-open="recModal">Watch call</button><button class="btn sm" data-resolve>Reopen</button></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="aRec" class="grid g3" hidden>
+    <div class="card"><div class="ph" style="min-height:140px"><span>Call recording</span></div><h3>Call title</h3><p class="muted small">Today · 14:02 · A B2, B C1</p><button class="btn ghost sm" data-open="recModal" style="align-self:flex-start">Watch</button></div>
+    <div class="card"><div class="ph" style="min-height:140px"><span>Call recording</span></div><h3>Call title</h3><p class="muted small">Today · 6:31 · A A2, B B1</p><button class="btn ghost sm" data-open="recModal" style="align-self:flex-start">Watch</button></div>
+    <div class="card"><div class="ph" style="min-height:140px"><span>Call recording</span></div><h3>Call title</h3><p class="muted small">Yesterday · 22:10 · A B1, B B2</p><button class="btn ghost sm" data-open="recModal" style="align-self:flex-start">Watch</button></div>
+  </section>
+
+  <section id="aRatings" class="table-box" hidden>
+    <table>
+      <thead><tr><th>When</th><th>Rating</th><th>Level they chose</th><th>Feedback</th></tr></thead>
+      <tbody>
+        <tr><td>Today</td><td>★★★★★</td><td>B2</td><td>Demo feedback text.</td></tr>
+        <tr><td>Today</td><td>★★★★</td><td>B1</td><td>Demo feedback text.</td></tr>
+        <tr><td>Yesterday</td><td>★★★</td><td>A2</td><td>Demo feedback text.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="aBans" class="table-box" hidden>
+    <table>
+      <thead><tr><th>User</th><th>Reason</th><th>Until</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>#9a10</td><td>3 reports in 24 hours</td><td>Tomorrow</td><td><button class="btn ghost sm" data-toast="Ban lifted (demo).">Lift ban</button></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="modal" id="recModal" hidden role="dialog" aria-modal="true" aria-labelledby="recH">
+    <div class="modal-box" style="width:min(860px,100%)">
+      <div class="row" style="justify-content:space-between"><h2 id="recH">Call recording</h2><button class="btn ghost sm" data-close>Close</button></div>
+      <div class="grid g2"><div class="ph" style="min-height:200px"><span>Person A video</span></div><div class="ph" style="min-height:200px"><span>Person B video</span></div></div>
+      <div class="row"><button class="btn" data-toast="Playing both videos (demo).">▶ Play both</button><button class="btn ghost" data-toast="Paused (demo).">Pause</button></div>
+      <div class="grid g2">
+        <div class="card soft"><b>Chat</b><p class="muted small">0:00 A: Demo message.<br>0:04 B: Demo message.</p></div>
+        <div class="card soft"><b>Captions</b><p class="muted small">0:02 A: Demo caption line.<br>0:09 B: Demo caption line.</p></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="app.js"></script>
+<script src="review.js"></script>
+</body>
+</html>

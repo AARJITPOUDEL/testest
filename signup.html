@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISE — Sign up or sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1E3A8A">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="signup" data-layout="site">
+
+<section class="section">
+  <div class="wrap split" style="align-items:start">
+    <div class="stack" style="gap:20px">
+      <span class="eyebrow" data-reveal>Account</span>
+      <h1 data-rise>Join and start speaking</h1>
+      <p class="lead" data-reveal>This is the description of this title.</p>
+      <div class="stack" data-stagger style="gap:10px">
+        <div class="card soft"><h3>Live stranger meet</h3><p class="muted small">This is the description of this title.</p></div>
+        <div class="card soft"><h3>1,500-word library</h3><p class="muted small">This is the description of this title.</p></div>
+        <div class="card soft"><h3>Your recordings and progress</h3><p class="muted small">This is the description of this title.</p></div>
+      </div>
+    </div>
+
+    <div class="card" data-reveal="right" style="padding:32px;gap:20px">
+      <div class="tabs" data-tabs>
+        <button data-tab="signupPanel" aria-selected="true">Create account</button>
+        <button data-tab="signinPanel" aria-selected="false">Sign in</button>
+      </div>
+
+      <div id="signupPanel">
+        <form id="signupForm" class="stack">
+          <div class="field"><label for="suName">Your name</label><input class="input" id="suName" placeholder="Demo name" autocomplete="name"></div>
+          <div class="field"><label for="suEmail">Email</label><input class="input" id="suEmail" type="email" placeholder="you@example.com" required autocomplete="email"></div>
+          <div class="field"><label for="suPass">Password</label><input class="input" id="suPass" type="password" placeholder="At least 8 characters" minlength="8" required autocomplete="new-password"></div>
+          <button class="btn block lg">Create account</button>
+        </form>
+      </div>
+
+      <div id="signinPanel" hidden>
+        <form id="signinForm" class="stack">
+          <div class="field"><label for="siEmail">Email</label><input class="input" id="siEmail" type="email" placeholder="you@example.com" required autocomplete="email"></div>
+          <div class="field"><label for="siPass">Password</label><input class="input" id="siPass" type="password" required autocomplete="current-password"></div>
+          <button class="btn block lg">Sign in</button>
+          <button class="btn quiet" type="button" data-toast="A reset link would be emailed (demo).">Forgot password?</button>
+        </form>
+      </div>
+
+      <div class="row" style="justify-content:center"><span class="muted small">or</span></div>
+      <button class="btn ghost block" type="button" data-toast="Google sign-in is not connected yet (demo).">Continue with Google</button>
+      <a class="btn quiet block" id="guest" href="onboarding.html">Continue as guest</a>
+      <p class="muted small">By continuing you agree to the <a href="settings.html">privacy rules</a> and <a href="report.html">safety rules</a>. Demo only.</p>
+    </div>
+  </div>
+</section>
+
+<script src="app.js"></script>
+<script src="review.js"></script>
+</body>
+</html>

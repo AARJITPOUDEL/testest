@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISE — Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1E3A8A">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="dashboard" data-layout="app" data-title="Home">
+<div id="content">
+
+  <div class="page-title">
+    <h2 id="hello" data-reveal>Hello, Demo learner</h2>
+    <p class="muted" data-reveal>This is the description of this title.</p>
+  </div>
+
+  <!-- main actions -->
+  <div class="grid g3" data-stagger>
+    <a class="card link" href="meet.html"><div class="ph" style="min-height:140px"><span>Call illustration</span></div><h3>Start a live call</h3><p class="muted small">This is the description of this title.</p></a>
+    <a class="card link" href="practice.html"><div class="ph" style="min-height:140px"><span>Practice illustration</span></div><h3>1-minute practice</h3><p class="muted small">This is the description of this title.</p></a>
+    <a class="card link" href="library.html"><div class="ph" style="min-height:140px"><span>Library illustration</span></div><h3>1,500-word library</h3><p class="muted small">This is the description of this title.</p></a>
+  </div>
+
+  <!-- progress -->
+  <div class="grid g4" data-stagger>
+    <div class="card stat"><b data-count="12">0</b><span>Calls joined (demo)</span></div>
+    <div class="card stat"><b data-count="96">0</b><span>Minutes spoken (demo)</span></div>
+    <div class="card stat"><b data-count="104">0</b><span>Words per minute (demo)</span></div>
+    <div class="card stat"><b data-count="64" data-suffix="%">0</b><span>Gates passed (demo)</span></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card" data-reveal>
+      <div class="row" style="justify-content:space-between"><h3>Next Speaking Hour</h3><span class="chip"><span class="dot live"></span> Group call</span></div>
+      <p class="muted">This is the description of this title.</p>
+      <b style="font-size:1.8rem" id="countdown">2h 14m 59s</b>
+      <div class="row"><a class="btn sm" href="meet.html">Join when it starts</a><button class="btn ghost sm" data-toast="Reminder set (demo).">Remind me</button></div>
+    </div>
+    <div class="card" data-reveal style="--d:.15s">
+      <h3>Your four gates</h3>
+      <p class="muted small">This is the description of this title.</p>
+      <div class="stack" style="gap:10px">
+        <div><div class="row" style="justify-content:space-between"><span>Presence</span><span class="muted small">78%</span></div><div class="fill-bar" data-fill="78"><i></i></div></div>
+        <div><div class="row" style="justify-content:space-between"><span>Pace</span><span class="muted small">64%</span></div><div class="fill-bar" data-fill="64"><i></i></div></div>
+        <div><div class="row" style="justify-content:space-between"><span>Words</span><span class="muted small">71%</span></div><div class="fill-bar" data-fill="71"><i></i></div></div>
+        <div><div class="row" style="justify-content:space-between"><span>Meaning</span><span class="muted small">58%</span></div><div class="fill-bar" data-fill="58"><i></i></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- recent -->
+  <div class="card" data-reveal>
+    <div class="row" style="justify-content:space-between"><h3>Recent activity</h3><a class="btn quiet sm" href="profile.html">See all</a></div>
+    <div class="table-box"><table>
+      <thead><tr><th>What</th><th>When</th><th>Result</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>Live call with a stranger</td><td>Today, 10:42</td><td><span class="chip ok">Rated 5 ★</span></td><td><a href="profile.html">Open</a></td></tr>
+        <tr><td>1-minute practice</td><td>Today, 09:15</td><td><span class="chip warn">Slow down</span></td><td><a href="feedback.html">Feedback</a></td></tr>
+        <tr><td>Live call with a stranger</td><td>Yesterday</td><td><span class="chip ok">Rated 4 ★</span></td><td><a href="profile.html">Open</a></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+</div>
+<script src="app.js"></script>
+<script src="review.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISE — Report and safety</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1E3A8A">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="report" data-layout="app" data-title="Report & safety">
+<div id="content">
+
+  <div class="page-title">
+    <span class="eyebrow" data-reveal>Help</span>
+    <h2 data-rise>Report a problem and stay safe</h2>
+    <p class="muted" data-reveal>This is the description of this title.</p>
+  </div>
+
+  <div class="grid g2" style="align-items:start">
+    <!-- report form -->
+    <section class="card" data-reveal style="gap:16px">
+      <h3>Send a report</h3>
+      <form id="repForm" class="stack">
+        <span class="label">What are you reporting?</span>
+        <div class="stack" style="gap:8px">
+          <label class="check"><input type="radio" name="rtype" value="A person in a call"><span>A person in a call</span></label>
+          <label class="check"><input type="radio" name="rtype" value="A safety problem"><span>A safety problem</span></label>
+          <label class="check"><input type="radio" name="rtype" value="Something is broken"><span>Something in the app is broken</span></label>
+          <label class="check"><input type="radio" name="rtype" value="Other"><span>Something else</span></label>
+        </div>
+        <div class="field"><label for="repReason">Reason</label><select class="input" id="repReason"><option>Choose a reason</option><option>Nudity</option><option>Looks under 18</option><option>Bullying</option><option>Hate</option><option>Spam</option><option>Bug</option><option>Other</option></select></div>
+        <div class="field"><label for="repCall">Call date or ID (optional)</label><input class="input" id="repCall" placeholder="e.g. today, 10:42"></div>
+        <div class="field"><label for="repText">What happened?</label><textarea class="input" id="repText" placeholder="Write in simple words"></textarea></div>
+        <div class="field"><label for="repFile">Screenshot (optional)</label><input class="input" id="repFile" type="file" accept="image/*"></div>
+        <button class="btn bad lg">Send report</button>
+      </form>
+      <div id="repDone" hidden data-reveal class="stack" style="gap:12px">
+        <span class="chip ok" style="align-self:flex-start">✓ Report sent</span>
+        <h3>Thank you. Your reference: <span id="repRef">ISE-R-0000</span></h3>
+        <p class="muted">This is the description of this title.</p>
+        <div class="row"><button class="btn ghost" id="repAgain">Send another report</button><a class="btn" href="dashboard.html">Back to home</a></div>
+      </div>
+    </section>
+
+    <div class="stack" style="gap:20px">
+      <!-- safety rules -->
+      <section class="card" data-reveal="right">
+        <h3>Safety rules</h3>
+        <details><summary><b>18+ only</b></summary><p class="muted small">This is the description of this title.</p></details>
+        <details><summary><b>Be kind</b></summary><p class="muted small">This is the description of this title.</p></details>
+        <details><summary><b>No nudity</b></summary><p class="muted small">This is the description of this title.</p></details>
+        <details><summary><b>Calls are recorded</b></summary><p class="muted small">This is the description of this title.</p></details>
+        <details><summary><b>Report and block</b></summary><p class="muted small">This is the description of this title.</p></details>
+      </section>
+      <!-- emergency -->
+      <section class="card soft" data-reveal="right" style="--d:.15s">
+        <h3>In danger right now?</h3>
+        <p class="muted small">This is the description of this title. Call your local emergency number.</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- my reports -->
+  <section class="card" data-reveal>
+    <h3>My reports</h3>
+    <div class="table-box"><table>
+      <thead><tr><th>Reference</th><th>Type</th><th>Sent</th><th>Status</th></tr></thead>
+      <tbody id="myReports">
+        <tr><td>ISE-R-1042</td><td>A person in a call</td><td>Monday</td><td><span class="chip ok">Resolved</span></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- blocked people -->
+  <section class="card" data-reveal>
+    <h3>People you blocked</h3>
+    <div class="table-box"><table>
+      <thead><tr><th>Person</th><th>Blocked on</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>Stranger #8f21</td><td>Last week</td><td><button class="btn ghost sm" data-unblock>Unblock</button></td></tr>
+        <tr><td>Stranger #2c07</td><td>Last month</td><td><button class="btn ghost sm" data-unblock>Unblock</button></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+</div>
+<script src="app.js"></script>
+<script src="review.js"></script>
+</body>
+</html>

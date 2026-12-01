@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISE — 1,500-word library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1E3A8A">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="library" data-layout="app" data-title="1,500-word library">
+<div id="content">
+
+  <div class="page-title">
+    <span class="eyebrow" data-reveal><span data-brand></span> words</span>
+    <h2 data-rise>The 1,500-word library</h2>
+    <p class="muted" data-reveal>This is the description of this title.</p>
+  </div>
+
+  <div class="card" id="lockBanner" data-reveal style="border:2px solid var(--ink)">
+    <div class="row" style="justify-content:space-between">
+      <div class="stack" style="gap:4px"><h3>Sign in to unlock all 1,500 words</h3><p class="muted small">This is the description of this title.</p></div>
+      <a class="btn" href="signup.html">Sign in</a>
+    </div>
+  </div>
+
+  <div class="stack" data-reveal style="gap:14px">
+    <div class="row">
+      <input class="input" id="search" type="search" placeholder="Search a word" aria-label="Search a word" style="max-width:360px">
+      <span class="muted small" id="wordCount"></span>
+    </div>
+    <div class="tabs" id="cats" role="group" aria-label="Topics">
+      <button aria-pressed="true">All</button><button aria-pressed="false">Everyday</button><button aria-pressed="false">Work</button><button aria-pressed="false">Travel</button><button aria-pressed="false">People</button><button aria-pressed="false">Feelings</button><button aria-pressed="false">Money</button><button aria-pressed="false">Health</button>
+    </div>
+    <div class="letters" id="letters"></div>
+  </div>
+
+  <div class="grid g4" id="words"></div>
+
+  <div class="modal" id="wordModal" hidden role="dialog" aria-modal="true" aria-labelledby="wmTitle">
+    <div class="modal-box">
+      <span class="eyebrow">Simple English dictionary</span>
+      <h2 id="wmTitle">word</h2>
+      <div class="ph" style="min-height:140px"><span>Picture of the word</span></div>
+      <p><b>Meaning:</b> <span class="muted">This is the simple meaning of this word.</span></p>
+      <p><b>Example:</b> <span class="muted">“This is an example sentence.”</span></p>
+      <div class="card soft"><b>We are building this.</b><p class="muted small">This is the description of this title.</p></div>
+      <div class="row end"><button class="btn ghost" data-toast="Plays the word out loud (demo).">▶ Hear it</button><button class="btn" data-close>Close</button></div>
+    </div>
+  </div>
+
+</div>
+<style>
+  /* selected topic chip uses the same look as a selected tab */
+  #cats button[aria-pressed="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+</style>
+<script src="app.js"></script>
+<script src="review.js"></script>
+</body>
+</html>

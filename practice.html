@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISE — 1-minute practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1E3A8A">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="practice" data-layout="app" data-title="1-minute practice">
+<div id="content">
+
+  <div class="page-title">
+    <span class="eyebrow" data-reveal>1-minute voice practice</span>
+    <h2 data-rise>Becoming an Active Champion</h2>
+    <p class="muted" data-reveal>Read four short lines out loud. We listen to your pause, your speed and your words.</p>
+  </div>
+
+  <div class="grid g3" data-stagger>
+    <div class="card soft"><h3>Pause check</h3><p class="muted small">After the beep, take one breath. Wait 2 seconds before you speak.</p></div>
+    <div class="card soft"><h3>Speed check</h3><p class="muted small">In Part 3 we count your words per minute. The goal is 90 to 110.</p></div>
+    <div class="card soft"><h3>1,500-word check</h3><p class="muted small">After 3 runs, free practice opens. We check that every word is in the list.</p></div>
+  </div>
+
+  <p class="note" id="browserNote" hidden></p>
+
+  <!-- the run -->
+  <section class="card" id="runCard" data-reveal style="gap:18px;padding:28px">
+    <div class="row" style="justify-content:space-between">
+      <span class="eyebrow" id="partLbl">Part 1 of 4</span>
+      <span class="chip" id="clock">0:00 / 1:00</span>
+    </div>
+    <div class="timeline" id="tl"><div style="flex:12"><i></i></div><div style="flex:10"><i></i></div><div style="flex:22"><i></i></div><div style="flex:16"><i></i></div></div>
+    <h2 id="partTitle">Find your calm presence</h2>
+    <p class="muted" id="partPrompt">Take one slow breath. Feel your feet on the floor.</p>
+    <div class="fb warn" id="stranger" hidden>The stranger says: <span id="strangerTxt"></span></div>
+    <p class="script-line" id="partLine">I am here. I am calm. I do not need to rush.</p>
+    <div class="row"><button class="btn ghost sm" id="hearBtn" type="button">Hear it</button><span class="muted small">Listen to a slow example first.</span></div>
+
+    <div class="row" style="gap:28px;align-items:center">
+      <div class="ring" id="ring"><svg viewBox="0 0 140 140"><circle class="bg" cx="70" cy="70" r="60"/><circle class="fg" id="ringFg" cx="70" cy="70" r="60"/></svg><b id="ringTxt">Ready</b></div>
+      <div class="stack" style="flex:1;min-width:240px;gap:12px">
+        <div class="status" id="status">Press Start when you are ready</div>
+        <p class="muted small" id="sub">We will ask to use your microphone. Nothing is sent anywhere.</p>
+        <div class="lvl" aria-hidden="true"><i id="lvl"></i></div>
+        <div id="speedRow" class="stack" style="gap:6px" hidden>
+          <div class="row" style="justify-content:space-between"><span class="label">Speed check</span><span class="muted small" id="wpm">— words per minute</span></div>
+          <div class="meter"><div class="zone" style="left:25%;width:16.6%"></div><div class="needle" id="needle" style="left:0%"></div></div>
+          <div class="row muted small" style="justify-content:space-between"><span>60</span><span>90–110 is the goal</span><span>180</span></div>
+        </div>
+        <div class="heard" id="heard"><span class="muted small">What we hear will show here.</span></div>
+        <div class="fb" id="fb" hidden><span id="fbTxt"></span></div>
+        <div class="row">
+          <button class="btn lg" id="startBtn" type="button">Start practice</button>
+          <button class="btn" id="doneBtn" type="button" hidden>I finished</button>
+          <button class="btn" id="fbPrimary" type="button" hidden>Try again</button>
+          <button class="btn ghost" id="fbSecondary" type="button" hidden>Continue</button>
+          <button class="btn quiet" id="quitBtn" type="button" hidden>Stop</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- finished -->
+  <section class="card" id="doneCard" hidden style="gap:16px;padding:28px;border:2px solid var(--blue)">
+    <span class="eyebrow">Practice finished</span>
+    <h2>Well done</h2>
+    <p class="muted" id="sumTime"></p>
+    <div class="table-box"><table class="res-table"><thead><tr><th>Part</th><th>Pause</th><th>Speed</th><th>Result</th></tr></thead><tbody id="sumRows"></tbody></table></div>
+    <p class="muted" id="runsTxt"></p>
+    <div class="row"><a class="btn lg" href="feedback.html">See my feedback</a><button class="btn ghost lg" id="againBtn" type="button">Practice again</button><button class="btn quiet" id="freeBtn" type="button">Free practice</button></div>
+  </section>
+
+  <!-- free practice -->
+  <section class="card" id="freeCard" hidden style="gap:16px;padding:28px">
+    <span class="eyebrow">Free practice</span>
+    <h2>Explain it in your own words</h2>
+    <p class="muted">Explain <em>International Simple English</em>™ to a stranger. Wait 2 seconds after the beep. We check that every word is in the 1,500-word list.</p>
+    <div class="row" style="gap:28px;align-items:center">
+      <div class="ring" id="fRing"><svg viewBox="0 0 140 140"><circle class="bg" cx="70" cy="70" r="60"/><circle class="fg" id="fRingFg" cx="70" cy="70" r="60"/></svg><b id="fRingTxt">Ready</b></div>
+      <div class="stack" style="flex:1;min-width:240px;gap:12px">
+        <div class="status" id="fStatus">Press Start when you are ready</div>
+        <p class="muted small" id="fSub"></p>
+        <div class="lvl" aria-hidden="true"><i id="fLvl"></i></div>
+        <div class="row"><button class="btn lg" id="fStart" type="button">Start</button><button class="btn" id="fDone" type="button" hidden>I finished</button><button class="btn quiet" id="freeBack" type="button">Back</button></div>
+      </div>
+    </div>
+    <div class="stack" id="fTyped" hidden style="gap:8px">
+      <label class="label" for="fTypedIn">This browser cannot write down speech. Type what you said:</label>
+      <textarea class="input" id="fTypedIn"></textarea>
+      <button class="btn" id="fTypedGo" type="button" style="align-self:flex-start">Check my words</button>
+    </div>
+    <div class="stack" id="fResult" hidden style="gap:12px">
+      <div class="fb" id="fFb"><span id="fFbTxt"></span></div>
+      <div class="grid g3" id="fStats"></div>
+      <div class="heard" id="fWords"></div>
+    </div>
+  </section>
+
+</div>
+<script src="app.js"></script>
+<script src="words.js"></script>
+<script src="practice.js"></script>
+<script src="review.js"></script>
+</body>
+</html>

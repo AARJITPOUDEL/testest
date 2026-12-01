@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISE — Settings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1E3A8A">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="settings" data-layout="app" data-title="Settings">
+<div id="content">
+
+  <div class="page-title">
+    <h2 data-rise>Settings</h2>
+    <p class="muted" data-reveal>This is the description of this title.</p>
+  </div>
+
+  <section class="card" data-reveal>
+    <h3>Account</h3>
+    <div class="grid g2">
+      <div class="field"><label for="stName">Name</label><input class="input" id="stName" placeholder="Demo name"></div>
+      <div class="field"><label for="stEmail">Email</label><input class="input" id="stEmail" type="email" placeholder="you@example.com"></div>
+      <div class="field"><label for="stLevel">English level</label><select class="input" id="stLevel"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option><option>C2</option></select></div>
+      <div class="field"><label for="stLang">App language (menus and buttons)</label><select class="input" id="stLang"><option>English</option><option>Language 2</option><option>Language 3</option><option>Language 4</option></select></div>
+    </div>
+  </section>
+
+  <section class="card" data-reveal>
+    <h3>Calls and practice</h3>
+    <div class="setting"><div><b>Live captions on</b><p class="muted small">This is the description of this title.</p></div><label class="switch"><input type="checkbox" checked aria-label="Live captions"><span></span></label></div>
+    <div class="setting"><div><b>Blur new video</b><p class="muted small">This is the description of this title.</p></div><label class="switch"><input type="checkbox" aria-label="Blur new video"><span></span></label></div>
+    <div class="setting"><div><b>Speed check sound</b><p class="muted small">This is the description of this title.</p></div><label class="switch"><input type="checkbox" checked aria-label="Speed check sound"><span></span></label></div>
+    <div class="setting" style="border:0"><div><b>Speaking Hour reminders</b><p class="muted small">This is the description of this title.</p></div><label class="switch"><input type="checkbox" checked aria-label="Speaking Hour reminders"><span></span></label></div>
+  </section>
+
+  <section class="card" data-reveal>
+    <h3>Privacy and recordings</h3>
+    <div class="setting"><div><b>Keep my recordings</b><p class="muted small">This is the description of this title.</p></div><select class="input" style="width:auto" aria-label="Keep my recordings"><option>30 days</option><option selected>90 days</option><option>1 year</option></select></div>
+    <div class="setting" style="border:0"><div><b>Download my data</b><p class="muted small">This is the description of this title.</p></div><button class="btn ghost sm" data-toast="Your data file would be prepared (demo).">Request</button></div>
+    <hr class="divider">
+    <div class="stack" style="gap:10px">
+      <b>Delete my data</b>
+      <p class="muted small">This is the description of this title.</p>
+      <button class="btn ghost" id="delAsk" style="align-self:flex-start;color:var(--bad);border-color:var(--bad)">Delete my data</button>
+      <div class="card soft" id="delConfirm" hidden>
+        <b>Are you sure? This cannot be undone.</b>
+        <div class="row"><button class="btn bad" id="delYes">Yes, delete</button><button class="btn ghost" id="delNo">Cancel</button></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="row" data-reveal><button class="btn lg" id="saveSettings">Save settings</button><a class="btn quiet" href="profile.html">Cancel</a></div>
+
+</div>
+<script src="app.js"></script>
+<script src="review.js"></script>
+</body>
+</html>

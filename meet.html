@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISE — Live stranger meet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1E3A8A">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="meet" data-layout="app" data-title="Live stranger meet">
+<div id="content">
+
+  <!-- LOBBY -->
+  <section id="lobby" class="grid g2" style="align-items:start">
+    <div class="card" data-reveal style="gap:18px">
+      <h2 data-rise>Meet someone new</h2>
+      <p class="muted">This is the description of this title.</p>
+      <div class="row"><span class="chip">18+ only</span><span class="chip">Be kind</span><span class="chip">Report and block</span><span class="chip bad"><span class="dot live"></span> Calls recorded</span></div>
+      <div class="field"><span class="label">Your English level</span><div class="row"><span class="chip dark">B1 · Intermediate</span><a class="btn quiet sm" href="onboarding.html">Change</a></div></div>
+      <label class="check"><input type="checkbox" id="mc18"><span>I am 18 or older.</span></label>
+      <label class="check"><input type="checkbox" id="mcRec"><span>I agree that this call is recorded.</span></label>
+      <button class="btn lg block" id="startBtn">Start a call</button>
+      <a class="btn quiet" href="report.html">Read the safety rules</a>
+    </div>
+    <div class="stack" data-reveal="right">
+      <div class="ph" style="min-height:300px"><span>Camera preview placeholder</span></div>
+      <div class="row"><button class="btn ghost sm" data-toast="Camera check (demo).">Check camera</button><button class="btn ghost sm" data-toast="Microphone check (demo).">Check microphone</button><button class="btn ghost sm" data-toast="Captions work (demo).">Test captions</button></div>
+    </div>
+  </section>
+
+  <!-- SEARCHING -->
+  <section id="searching" class="card" hidden style="align-items:center;text-align:center;padding:64px 24px;gap:18px">
+    <div class="radar"><i></i><i></i><i></i></div>
+    <h2>Finding someone</h2>
+    <p class="muted">This is the description of this title.</p>
+    <button class="btn ghost" id="cancelSearch">Cancel</button>
+  </section>
+
+  <!-- IN CALL -->
+  <section id="incall" hidden class="stack" style="gap:16px">
+    <div class="topic" data-reveal>
+      <span class="chip">Topic · B1–B2</span>
+      <p id="topicText" style="transition:opacity .25s">Describe your favorite meal without naming it.</p>
+      <button class="btn sm" id="topicNext">Next topic</button>
+    </div>
+    <div class="call">
+      <div class="stack" style="gap:12px">
+        <div class="ph stage" data-reveal="scale">
+          <span>Stranger's video placeholder</span>
+          <div class="hud"><span class="chip ok"><span class="dot"></span> Connected</span><span class="chip">Their level: B2</span><span class="sp"></span><span class="chip bad"><span class="dot live"></span> REC <span id="recTime">00:00</span></span></div>
+          <div class="hand-badge" id="handBadge" hidden>✋ You raised your hand</div>
+          <div class="caption" id="caption"><small>Stranger</small>Captions appear here.</div>
+          <div class="ph pip"><span>You</span></div>
+        </div>
+        <div class="controls" data-reveal>
+          <button class="ctl" data-toggle aria-pressed="false" aria-label="Mute" title="Mute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></button>
+          <button class="ctl" data-toggle aria-pressed="false" aria-label="Camera off" title="Camera off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></button>
+          <button class="ctl" id="ccBtn" data-toggle aria-pressed="true" aria-label="Captions" title="Captions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 10a2 2 0 1 0 0 4M17 10a2 2 0 1 0 0 4"/></svg></button>
+          <button class="ctl" id="handBtn" data-toggle aria-pressed="false" aria-label="Raise hand" title="Raise hand">✋</button>
+          <button class="btn" id="nextBtn">Next person</button>
+          <button class="ctl bad" data-open="reportModal" aria-label="Report" title="Report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></button>
+          <button class="btn bad" id="endBtn">End call</button>
+        </div>
+      </div>
+      <aside class="chatbox" data-reveal="right">
+        <div class="row" style="padding:12px 14px;border-bottom:1px solid var(--line);justify-content:space-between"><b>Chat</b><span class="chip">Captions saved</span></div>
+        <div class="msgs" id="msgs"></div>
+        <form id="chatForm"><input class="input" id="chatIn" placeholder="Message" aria-label="Message"><button class="btn sm">Send</button></form>
+      </aside>
+    </div>
+  </section>
+
+  <!-- report modal -->
+  <div class="modal" id="reportModal" hidden role="dialog" aria-modal="true" aria-labelledby="repH">
+    <form class="modal-box" id="reportForm">
+      <h2 id="repH">Report this person</h2>
+      <p class="muted">This is the description of this title.</p>
+      <div class="stack" style="gap:8px">
+        <label class="check"><input type="radio" name="reason" value="nudity"><span>Nudity</span></label>
+        <label class="check"><input type="radio" name="reason" value="minor"><span>Looks under 18</span></label>
+        <label class="check"><input type="radio" name="reason" value="bullying"><span>Bullying</span></label>
+        <label class="check"><input type="radio" name="reason" value="hate"><span>Hate</span></label>
+        <label class="check"><input type="radio" name="reason" value="spam"><span>Spam</span></label>
+        <label class="check"><input type="radio" name="reason" value="other"><span>Other</span></label>
+      </div>
+      <textarea class="input" placeholder="Note (optional)" aria-label="Note"></textarea>
+      <div class="row end"><a class="btn quiet" href="report.html">Report center</a><button class="btn ghost" type="button" data-close>Cancel</button><button class="btn bad">Send report</button></div>
+    </form>
+  </div>
+
+  <!-- rating modal -->
+  <div class="modal" id="rateModal" hidden role="dialog" aria-modal="true" aria-labelledby="rateH">
+    <div class="modal-box">
+      <h2 id="rateH">How was this call?</h2>
+      <div class="stars" id="stars"><button aria-label="1 star">★</button><button aria-label="2 stars">★</button><button aria-label="3 stars">★</button><button aria-label="4 stars">★</button><button aria-label="5 stars">★</button></div>
+      <span class="label">Their English level</span>
+      <div class="opt-grid" id="rateLevels" style="grid-template-columns:repeat(3,1fr)">
+        <button class="opt" aria-pressed="false"><b>A1</b></button><button class="opt" aria-pressed="false"><b>A2</b></button><button class="opt" aria-pressed="false"><b>B1</b></button>
+        <button class="opt" aria-pressed="false"><b>B2</b></button><button class="opt" aria-pressed="false"><b>C1</b></button><button class="opt" aria-pressed="false"><b>C2</b></button>
+      </div>
+      <textarea class="input" placeholder="Short feedback (optional)" aria-label="Short feedback"></textarea>
+      <div class="row end"><button class="btn ghost" data-close>Skip</button><button class="btn" id="rateSend">Send</button></div>
+    </div>
+  </div>
+
+  <!-- word helper modal -->
+  <div class="modal" id="wordModal" hidden role="dialog" aria-modal="true" aria-labelledby="wordTitle">
+    <div class="modal-box">
+      <span class="eyebrow">Simple English dictionary</span>
+      <h2 id="wordTitle">word</h2>
+      <span class="chip warn" style="align-self:flex-start">Hard word</span>
+      <div class="card soft"><b>We are building this.</b><p class="muted">This is the description of this title.</p></div>
+      <div class="row end"><a class="btn ghost" href="library.html">Open library</a><button class="btn" data-close>OK</button></div>
+    </div>
+  </div>
+
+</div>
+<script src="app.js"></script>
+<script src="review.js"></script>
+</body>
+</html>

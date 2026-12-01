@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISE — Support us</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1E3A8A">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="donate" data-layout="site">
+
+<section class="hero">
+  <div class="wrap split">
+    <div class="stack" style="gap:20px">
+      <span class="eyebrow" data-reveal>Crowdfunding</span>
+      <h1 data-rise>Fund the Simple English mission</h1>
+      <p class="lead" data-reveal style="--d:.4s">This is the description of this title.</p>
+      <div class="card" data-reveal style="--d:.6s">
+        <div class="row" style="justify-content:space-between"><b>$00,000 raised of $000,000</b><span class="muted small">Demo numbers</span></div>
+        <div class="fill-bar" data-fill="42"><i></i></div>
+        <div class="row muted small" style="justify-content:space-between"><span>000 donors</span><span>00 days left</span></div>
+      </div>
+    </div>
+    <div class="ph" data-reveal="scale" data-parallax="0.05" style="min-height:400px"><span>Campaign video placeholder</span></div>
+  </div>
+</section>
+
+<!-- where the money goes -->
+<section class="section alt">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow" data-reveal>Use of funds</span><h2 data-rise>Where your money goes</h2><p class="lead" data-reveal>This is the description of this title. Shares are placeholders.</p></div>
+    <div class="grid g4" data-stagger>
+      <div class="card"><b style="font-size:2rem">00%</b><h3>App and team</h3><p class="muted small">This is the description of this title.</p></div>
+      <div class="card"><b style="font-size:2rem">00%</b><h3>AI and video</h3><p class="muted small">This is the description of this title.</p></div>
+      <div class="card"><b style="font-size:2rem">00%</b><h3>Safety</h3><p class="muted small">This is the description of this title.</p></div>
+      <div class="card"><b style="font-size:2rem">00%</b><h3>Content and dictionary</h3><p class="muted small">This is the description of this title.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- give -->
+<section class="section">
+  <div class="wrap split" style="align-items:start">
+    <div class="stack" style="gap:16px">
+      <span class="eyebrow" data-reveal>Choose a level</span>
+      <h2 data-rise>Your gift</h2>
+      <div class="stack" id="tiers" data-stagger style="gap:10px">
+        <button class="opt" data-amount="25" aria-pressed="false"><b>Supporter · $ Amount</b><span>This is the description of this title.</span></button>
+        <button class="opt" data-amount="100" aria-pressed="false"><b>Fund 100 learners · $ Amount</b><span>This is the description of this title.</span></button>
+        <button class="opt" data-amount="1000" aria-pressed="true"><b>Fund the dictionary · $ Amount</b><span>This is the description of this title.</span></button>
+        <button class="opt" data-amount="10000" aria-pressed="false"><b>Founding patron · $ Amount+</b><span>This is the description of this title.</span></button>
+      </div>
+      <div class="card soft" data-reveal><h3>Giving a large gift?</h3><p class="muted small">This is the description of this title.</p><button class="btn ghost sm" style="align-self:flex-start" data-toast="Booking form would open (demo).">Talk to the founder</button></div>
+    </div>
+
+    <div class="card" data-reveal="right" style="padding:28px">
+      <form id="giveForm" class="stack">
+        <div class="field"><label for="amount">Amount (USD)</label><input class="input" id="amount" type="number" min="1" value="1000" required></div>
+        <label class="check"><input type="checkbox"><span>Give every month</span></label>
+        <div class="field"><label for="gName">Name</label><input class="input" id="gName" placeholder="Your name" required></div>
+        <div class="field"><label for="gEmail">Email</label><input class="input" id="gEmail" type="email" placeholder="you@example.com" required></div>
+        <div class="field"><label for="gNote">Message (optional)</label><textarea class="input" id="gNote"></textarea></div>
+        <div class="ph" style="min-height:90px"><span>Payment box placeholder (card, PayPal, bank)</span></div>
+        <button class="btn lg block">Give now</button>
+        <p class="muted small">Demo only. No payment is taken.</p>
+      </form>
+      <div id="thanks" hidden data-reveal class="stack" style="gap:12px;text-align:center;align-items:center;padding:24px 0">
+        <span class="chip ok">✓ Thank you</span>
+        <h2>Thank you for your gift</h2>
+        <p class="muted">This is the description of this title.</p>
+        <a class="btn" href="index.html">Back to home</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- donor faq -->
+<section class="section alt">
+  <div class="wrap" style="max-width:860px">
+    <div class="section-head"><span class="eyebrow" data-reveal>Donor questions</span><h2 data-rise>Before you give</h2></div>
+    <div class="stack" data-stagger style="gap:10px">
+      <details class="card"><summary><b>Is my gift tax-deductible?</b></summary><p class="muted">This is the description of this title.</p></details>
+      <details class="card"><summary><b>How will I see the impact?</b></summary><p class="muted">This is the description of this title. <a href="stories.html">Stories and impact</a></p></details>
+      <details class="card"><summary><b>Who is behind this?</b></summary><p class="muted">This is the description of this title. <a href="team.html">Meet the team</a></p></details>
+    </div>
+  </div>
+</section>
+
+<script src="app.js"></script>
+<script src="review.js"></script>
+</body>
+</html>
